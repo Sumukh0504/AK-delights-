@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #6F4E37;
+    --secondary: #D2B48C;
+    --accent: #E8BE94;
+    --text: #2C1810;
+    --bg: #FDFBF9;
+    --white: #FFFFFF;
+    --transition: all 0.3s ease;
+}
+
+/* General Styles */
+body {
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg);
+}
+
+/* Header */
+.header {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 0;
+    margin: -20px -20px 40px -20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Product Card */
+.product-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(111, 78, 55, 0.15);
+}
+
+/* Product Image */
+.product-image-slider {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-image-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+/* Product Info */
+.product-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    margin: 10px 0 20px 0;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Cart Button */
+.cart-button {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.cart-button:hover {
+    background-color: var(--text);
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(44, 24, 16, 0.2);
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        padding: 10px;
+    }
+}

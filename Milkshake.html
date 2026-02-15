@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Tea Recipes</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+      body {
+         font-family: 'Outfit', sans-serif;
+         background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('13.jpg') no-repeat center center/cover;
+         background-attachment: fixed;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         min-height: 100vh;
+         flex-direction: column;
+         color: white;
+         text-align: center;
+         margin: 0;
+         padding: 40px 20px;
+      }
+
+      .container {
+         background: rgba(255, 255, 255, 0.1);
+         backdrop-filter: blur(15px);
+         padding: 60px 40px;
+         border-radius: 30px;
+         width: 100%;
+         max-width: 1100px;
+         border: 1px solid rgba(255, 255, 255, 0.1);
+         box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      .title {
+         font-size: 2.5rem;
+         font-weight: 700;
+         margin-bottom: 50px;
+         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .products-container {
+         display: grid;
+         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+         gap: 30px;
+         justify-content: center;
+      }
+
+      .product {
+         cursor: pointer;
+         text-align: center;
+         background: rgba(255, 255, 255, 0.05);
+         padding: 20px;
+         border-radius: 20px;
+         border: 1px solid rgba(255, 255, 255, 0.1);
+         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .product:hover {
+         transform: translateY(-10px);
+         background: rgba(255, 255, 255, 0.15);
+         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .product img {
+         width: 100%;
+         height: 180px;
+         object-fit: cover;
+         border-radius: 15px;
+         margin-bottom: 15px;
+      }
+
+      .product h3 {
+         font-size: 1.1rem;
+         font-weight: 600;
+         margin: 0;
+      }
+
+      .popup-overlay {
+         display: none;
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background-color: rgba(0, 0, 0, 0.85);
+         backdrop-filter: blur(10px);
+         z-index: 2000;
+         animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+         from {
+            opacity: 0;
+         }
+
+         to {
+            opacity: 1;
+         }
+      }
+
+      .popup-content {
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+         background-color: #1a1a1a;
+         padding: 40px;
+         width: 90%;
+         max-width: 450px;
+         text-align: center;
+         border-radius: 30px;
+         box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+         border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .popup-content img {
+         width: 100%;
+         height: 250px;
+         object-fit: cover;
+         border-radius: 20px;
+         margin-bottom: 25px;
+      }
+
+      .popup-content .youtube-btn {
+         display: inline-block;
+         background-color: #E8BE94;
+         color: #2C1810;
+         padding: 15px 35px;
+         border-radius: 50px;
+         text-decoration: none;
+         font-weight: 700;
+         margin-top: 20px;
+         transition: all 0.3s ease;
+      }
+
+      .popup-content .youtube-btn:hover {
+         transform: scale(1.05);
+         background-color: #fff;
+         box-shadow: 0 10px 20px rgba(232, 190, 148, 0.3);
+      }
+
+      .close-btn {
+         position: absolute;
+         top: 20px;
+         right: 25px;
+         font-size: 30px;
+         cursor: pointer;
+         color: #fff;
+         opacity: 0.6;
+         transition: opacity 0.3s;
+      }
+
+      .close-btn:hover {
+         opacity: 1;
+      }
+
+      @media (max-width: 768px) {
+         .container {
+            padding: 40px 20px;
+         }
+
+         .title {
+            font-size: 2rem;
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <!-- Header -->
+   <header
+      style="background: rgba(255,255,255,0.9); padding: 1rem 10%; display: flex; justify-content: space-between; align-items: center; width: 100%; position: absolute; top: 0; left: 0; z-index: 1000; backdrop-filter: blur(10px);">
+      <div class="logo-container">
+         <a href="home.html"><img src="logo1.jpg" alt="Logo"
+               style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"></a>
+      </div>
+      <nav>
+         <ul style="display: flex; list-style: none; gap: 2rem; margin: 0; padding: 0;">
+            <li><a href="home.html" style="color: #2C1810; text-decoration: none; font-weight: 500;">Home</a></li>
+            <li><a href="mainrecipe.html" style="color: #6F4E37; text-decoration: none; font-weight: 700;">Back to
+                  Recipes</a></li>
+         </ul>
+      </nav>
+   </header>
+
+   <div class="container" style="margin-top: 100px;">
+      <h3 class="title">Want Some Midnight Milkshake. Let's make recipe</h3>
+      <div class="products-container">
+         <div class="product" data-name="p-1" data-video="https://youtube.com/shorts/1sJeEw9ESpI?si=rn5btZNB-e5BReSu">
+            <img src="Badam .jpg" alt="Badam Milkshake">
+            <h3>Badam Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-2" data-video="https://youtube.com/shorts/ObTSfMMe8NQ?si=Rn8vXMAt2pp72oMz">
+            <img src="chocolate.jpg" alt="Chocolate Milkshake">
+            <h3>chocolate Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-3" data-video="https://youtube.com/shorts/vcU_vO-8FW8?si=GYKgJduWUSySfrYE">
+            <img src="villan.jpg" alt="Vanilla Milkshake">
+            <h3>Vanilla Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-4" data-video="https://youtube.com/shorts/k7ZfRknYUSE?si=IDVlA4Zw-woSH1Kx">
+            <img src="orea.jpg" alt="Oreo Milkshake">
+            <h3>Oreo Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-5" data-video="https://youtube.com/shorts/jTRyOBoXaS8?si=xPxjjeUFKigOe1nW">
+            <img src="blueberry.jpg" alt="Blueberry Milkshake">
+            <h3>Bluebarry Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-6" data-video="https://youtube.com/shorts/tvwBSsCe-r8?si=5QRwy9vzxAQamx7A">
+            <img src="strawberry.jpg" alt="Strawberry Milkshake">
+            <h3>Strawberry Milkshake</h3>
+         </div>
+         <div class="product" data-name="p-7" data-video="https://youtube.com/shorts/2-Bs9iQ-OX0?si=8lP1pfyyYH4wPvaq">
+            <img src="kitkat1.jpg" alt="Kitkat Milkshake">
+            <h3>KitKat Milkshake</h3>
+         </div>
+      </div>
+   </div>
+   <div class="popup-overlay" id="popup-overlay">
+      <div class="popup-content">
+         <span class="close-btn" id="close-btn">&times;</span>
+         <img src="" alt="" id="popup-img">
+         <h3 id="popup-title"></h3>
+         <a href="#" class="youtube-btn" id="popup-youtube" target="_blank">Watch Recipe</a>
+      </div>
+   </div>
+   <script>
+      document.querySelectorAll('.product').forEach(product => {
+         product.addEventListener('click', () => {
+            document.getElementById('popup-img').setAttribute('src', product.querySelector('img').getAttribute('src'));
+            document.getElementById('popup-title').innerText = product.querySelector('h3').innerText;
+            document.getElementById('popup-youtube').setAttribute('href', product.getAttribute('data-video'));
+            document.getElementById('popup-overlay').style.display = 'block';
+         });
+      });
+      document.getElementById('close-btn').addEventListener('click', () => {
+         document.getElementById('popup-overlay').style.display = 'none';
+      });
+   </script>
+</body>
+
+</html>
